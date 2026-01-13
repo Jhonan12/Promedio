@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ruleta Europea - Números Ausentes</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0e0e0e;
+      color: #ffffff;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #00ffcc;
+    }
+
+    .controls {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 80px;
+      padding: 10px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      margin-left: 5px;
+      cursor: pointer;
+      background-color: #00ffcc;
+      border: none;
+      font-weight: bold;
+    }
+
+    .section {
+      background: #1c1c1c;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .numbers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Ruleta Europea</h1>
+
+<div class="controls">
+  <input type="number" id="numero" min="0" max="36" placeholder="0-36">
+  <button onclick="agregarNumero()">Agregar</button>
+  <button onclick="resetear()">Reset</button>
+</div>
+
+<div class="section">
+  <h2>Números que han salido</h2>
+  <div id="salidos" class="numbers"></div>
+</div>
+
+<div class="section">
+  <h2>Números que NO han salido</h2>
+  <p>Total: <strong id="cantidad">37</strong></p>
+  <div id="noSalidos" class="numbers"></div>
+</div>
+
+<script>
+  // Todos los números de la ruleta europea
+  const TODOS = Array.from({ length: 37 }, (_, i) => i);
+
+  // Historial de números que han salido
+  let salidos = [];
+
+  function agregarNumero() {
+    const input = document.getElementById("numero");
+    const numero = parseInt(input.value);
+
+    if (isNaN(numero) || numero < 0 || numero > 36) return;
+
+    salidos.push(numero);
+    input.value = "";
+    actualizarVista();
+  }
+
+  function actualizarVista() {
+    const contSalidos = document.getElementById("salidos");
+    const contNoSalidos = document.getElementById("noSalidos");
+
+    contSalidos.innerHTML = "";
+    contNoSalidos.innerHTML = "";
+
+    // Mostrar números que han salido
+    salidos.forEach(n => {
+      const div = document.createElement("div");
+      div.className = "num";
+      div.textContent = n;
+      contSalidos.appendChild(div);
+    });
+
+    // Calcular números que NO han salido
+    const noSalidos = TODOS.filter(n => !salidos.includes(n));
+
+    document.getElementById("cantidad").textContent = noSalidos.length;
+
+    // Mostrar números ausentes
+    noSalidos.forEach(n => {
+      const div = document.createElement("div");
+      div.className = "num";
+      div.textContent = n;
+      contNoSalidos.appendChild(div);
+    });
+  }
+
+  function resetear() {
+    salidos = [];
+    actualizarVista();
+  }
+
+  actualizarVista();
+</script>
+
+</body>
+</html>
